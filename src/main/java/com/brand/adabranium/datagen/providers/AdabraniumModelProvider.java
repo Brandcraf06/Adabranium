@@ -5,7 +5,7 @@ import com.brand.adabranium.registry.content.ModBlocks;
 import com.brand.adabranium.registry.content.ModItems;
 import com.brand.adabranium.registry.stuff.full.FullStuffs;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
@@ -19,7 +19,7 @@ public class AdabraniumModelProvider extends FabricModelProvider {
 
     public static final Identifier TRIM_TYPE = Adabranium.id("trim_type");
 
-    public AdabraniumModelProvider(FabricDataOutput output) {
+    public AdabraniumModelProvider(FabricPackOutput output) {
         super(output);
     }
 

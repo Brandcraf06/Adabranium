@@ -23,8 +23,8 @@ public class Adabranium implements ModInitializer {
     @Override
     public void onInitialize() {
 
-        new ModBlocks();
-        new ModItems();
+        ModBlocks.init();
+        ModItems.init();
 
         AdabraniumGroup.init();
 

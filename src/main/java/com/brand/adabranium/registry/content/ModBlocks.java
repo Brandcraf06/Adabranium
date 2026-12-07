@@ -24,22 +24,27 @@ public class ModBlocks {
     public static final Block DEEPSLATE_VIBRANIUM_ORE = register("deepslate_vibranium_ore", settings -> new DropExperienceBlock(UniformInt.of(7, 14), settings), BlockBehaviour.Properties.ofFullCopy(VIBRANIUM_ORE).strength(9.0f, 6.0f).sound(SoundType.DEEPSLATE));
     public static final Block ADAMANTIUM_ORE = register("adamantium_ore", settings -> new DropExperienceBlock(UniformInt.of(7, 14), settings), BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(14.0f, 9.0f).requiresCorrectToolForDrops());
     public static final Block DEEPSLATE_ADAMANTIUM_ORE = register("deepslate_adamantium_ore", settings -> new DropExperienceBlock(UniformInt.of(7, 14), settings), BlockBehaviour.Properties.ofFullCopy(ADAMANTIUM_ORE).strength(21.0f, 9.0f).sound(SoundType.DEEPSLATE));
-    public static final Block VIBRANIUM_BLOCK = register("vibranium_block", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(25.0f, 600.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
-    public static final Block ADAMANTIUM_BLOCK = register("adamantium_block", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(50.0f, 1200.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+    public static final Block VIBRANIUM_BLOCK = register("vibranium_block", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(25.0f, 600.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
+    public static final Block ADAMANTIUM_BLOCK = register("adamantium_block", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(50.0f, 1200.0f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops());
     public static final Block HEART_SHAPED_PLANT = register("heart_shaped_plant", HeartShapedPlantBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0).sound(SoundType.GRASS).lightLevel((state) -> 8).randomTicks().noCollision().instabreak().pushReaction(PushReaction.DESTROY));
 
 
-    public static Block register(String id, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties blockSettings, Item.Properties itemSettings) {
-        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Adabranium.id(id));
-        Block block = factory.apply(blockSettings.setId(key));
+    public static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Adabranium.id(name));
+        Block block = factory.apply(properties.setId(key));
         Registry.register(BuiltInRegistries.BLOCK, key, block);
-        var itemRegistryKey = ResourceKey.create(Registries.ITEM, key.identifier());
-        Registry.register(BuiltInRegistries.ITEM, itemRegistryKey, new BlockItem(block, itemSettings.setId(itemRegistryKey).useBlockDescriptionPrefix()));
+        ResourceKey<Item> itemRegistryKey = ResourceKey.create(Registries.ITEM, key.identifier());
+        Registry.register(BuiltInRegistries.ITEM, itemRegistryKey, new BlockItem(block, new Item.Properties().setId(itemRegistryKey).useBlockDescriptionPrefix()));
+
         return block;
     }
 
-    public static Block register(String id, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties settings) {
-        return register(id, factory, settings, new Item.Properties());
+    public static Block register(String name, BlockBehaviour.Properties properties) {
+        return register(name, Block::new, properties);
+    }
+
+    public static void init() {
+
     }
 }
 

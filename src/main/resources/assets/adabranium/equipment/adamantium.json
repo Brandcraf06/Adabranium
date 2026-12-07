@@ -10,6 +10,11 @@
         "texture": "adabranium:adamantium"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "adabranium:adamantium"
+      }
+    ],
     "humanoid_leggings": [
       {
         "texture": "adabranium:adamantium"

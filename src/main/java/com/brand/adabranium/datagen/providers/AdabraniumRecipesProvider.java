@@ -4,13 +4,14 @@ import com.brand.adabranium.registry.content.ModBlocks;
 import com.brand.adabranium.registry.content.ModItems;
 import com.brand.adabranium.registry.tag.AdabraniumItemTags;
 import com.google.common.collect.ImmutableList;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
@@ -22,13 +23,13 @@ import static com.brand.adabranium.registry.content.ModItems.*;
 public class AdabraniumRecipesProvider extends FabricRecipeProvider {
 
 
-    public AdabraniumRecipesProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public AdabraniumRecipesProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registryLookup, RecipeOutput exporter) {
-        return new RecipeProvider(registryLookup, exporter) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registryLookup, RecipeOutput output) {
+        return new RecipeProvider(registryLookup, output) {
             private static final ImmutableList<ItemLike> VIBRANIUM_ORES = ImmutableList.of(ModBlocks.VIBRANIUM_ORE, ModBlocks.DEEPSLATE_VIBRANIUM_ORE);
             private static final ImmutableList<ItemLike> ADAMANTIUM_ORES = ImmutableList.of(ModBlocks.ADAMANTIUM_ORE, ModBlocks.DEEPSLATE_ADAMANTIUM_ORE);
 
@@ -72,15 +73,15 @@ public class AdabraniumRecipesProvider extends FabricRecipeProvider {
                 offerNetherStuffRecipe(Items.IRON_SWORD, NETHER_STUFF.sword());
                 offerNetherStuffRecipe(Items.IRON_SPEAR, NETHER_STUFF.spear());
 
-                oreSmelting(VIBRANIUM_ORES, RecipeCategory.MISC, VIBRANIUM, 1.0F, 200, "vibranium");
-                oreBlasting(VIBRANIUM_ORES, RecipeCategory.MISC, VIBRANIUM, 1.0F, 100, "vibranium");
-                SimpleCookingRecipeBuilder.smelting(Ingredient.of(VIBRANIUM), RecipeCategory.MISC, VIBRANIUM_DUST, 0.7F, 200).unlockedBy(getHasName(VIBRANIUM_INGOT), has(VIBRANIUM_INGOT)).save(output, getItemName(VIBRANIUM_DUST) + "_from_smelting");
-                SimpleCookingRecipeBuilder.blasting(Ingredient.of(VIBRANIUM), RecipeCategory.MISC, VIBRANIUM_DUST, 0.7F, 100).unlockedBy(getHasName(VIBRANIUM_INGOT), has(VIBRANIUM_INGOT)).save(output, getItemName(VIBRANIUM_DUST) + "_from_blasting");
+                oreSmelting(VIBRANIUM_ORES, RecipeCategory.MISC, CookingBookCategory.MISC, VIBRANIUM, 1.0F, 200, "vibranium");
+                oreBlasting(VIBRANIUM_ORES, RecipeCategory.MISC, CookingBookCategory.MISC, VIBRANIUM, 1.0F, 100, "vibranium");
+                SimpleCookingRecipeBuilder.smelting(Ingredient.of(VIBRANIUM), RecipeCategory.MISC, CookingBookCategory.MISC, VIBRANIUM_DUST, 0.7F, 200).unlockedBy(getHasName(VIBRANIUM_INGOT), has(VIBRANIUM_INGOT)).save(output, getItemName(VIBRANIUM_DUST) + "_from_smelting");
+                SimpleCookingRecipeBuilder.blasting(Ingredient.of(VIBRANIUM), RecipeCategory.MISC, CookingBookCategory.MISC, VIBRANIUM_DUST, 0.7F, 100).unlockedBy(getHasName(VIBRANIUM_INGOT), has(VIBRANIUM_INGOT)).save(output, getItemName(VIBRANIUM_DUST) + "_from_blasting");
                 shapeless(RecipeCategory.MISC, VIBRANIUM_INGOT).requires(VIBRANIUM, 4).requires(Blocks.OBSIDIAN, 4).group("vibranium_ingot").unlockedBy(getHasName(VIBRANIUM), has(VIBRANIUM)).save(output);
                 nineBlockStorageRecipesRecipesWithCustomUnpacking(RecipeCategory.MISC, VIBRANIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModBlocks.VIBRANIUM_BLOCK, "vibranium_ingot_from_vibranium_block", "vibranium_ingot");
 
-                oreSmelting(ADAMANTIUM_ORES, RecipeCategory.MISC, ADAMANTIUM, 1.0F, 200, "adamantium");
-                oreBlasting(ADAMANTIUM_ORES, RecipeCategory.MISC, ADAMANTIUM, 1.0F, 100, "adamantium");
+                oreSmelting(ADAMANTIUM_ORES, RecipeCategory.MISC, CookingBookCategory.MISC,  ADAMANTIUM, 1.0F, 200, "adamantium");
+                oreBlasting(ADAMANTIUM_ORES, RecipeCategory.MISC, CookingBookCategory.MISC,  ADAMANTIUM, 1.0F, 100, "adamantium");
                 nineBlockStorageRecipesRecipesWithCustomUnpacking(RecipeCategory.MISC, ADAMANTIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModBlocks.ADAMANTIUM_BLOCK, "adamantium_ingot_from_adamantium_block", "adamantium_ingot");
                 shapeless(RecipeCategory.MISC, ADAMANTIUM_INGOT).requires(ADAMANTIUM, 4).requires(VIBRANIUM_INGOT, 4).group("adamantium_ingot").unlockedBy(getHasName(ADAMANTIUM), has(ADAMANTIUM)).save(output);
 
@@ -91,7 +92,7 @@ public class AdabraniumRecipesProvider extends FabricRecipeProvider {
             }
 
             public void createUpgradeRecipe(Item input, Ingredient material, Criterion<?> condition, Item result, Item template, String name) {
-                SmithingTransformRecipeBuilder.smithing(Ingredient.of(template), Ingredient.of(input), material, RecipeCategory.TOOLS, result).unlocks("has_" + name, condition).save(output, this.getItemName(result) + "_smithing");
+                SmithingTransformRecipeBuilder.smithing(Ingredient.of(template), Ingredient.of(input), material, RecipeCategory.TOOLS, result).unlocks("has_" + name, condition).save(output, getItemName(result) + "_smithing");
             }
 
             public void offerVibraniumStuffRecipe(Item input, Item result) {

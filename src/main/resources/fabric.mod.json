@@ -19,18 +19,15 @@
     "main": [
       "com.brand.adabranium.Adabranium"
     ],
-    "client": [
-      "com.brand.adabranium.AdabraniumClient"
-    ],
     "fabric-datagen": [
       "com.brand.adabranium.datagen.AdabraniumDatagen"
     ]
   },
   "depends": {
-    "fabricloader": ">=0.18.1",
-    "fabric-api": "*",
-    "minecraft": ">=1.21.11",
-    "java": ">=21"
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.1-",
+    "java": ">=25",
+    "fabric-api": "*"
   },
   "suggests": {
   }

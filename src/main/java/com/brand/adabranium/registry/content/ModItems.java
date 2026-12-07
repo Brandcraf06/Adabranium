@@ -31,24 +31,26 @@ import java.util.function.Function;
 
 public class ModItems {
 
-    public static final Component VIBRANIUM_UPGRADE_APPLIES_TO_TEXT = templateText("vibranium_upgrade", "applies_to", ChatFormatting.BLUE);
-    public static final Component VIBRANIUM_UPGRADE_INGREDIENTS_TEXT = templateText("vibranium_upgrade", "ingredients", ChatFormatting.BLUE);
-    public static final Component VIBRANIUM_UPGRADE_BASE_SLOT_DESCRIPTION_TEXT = templateText("vibranium_upgrade", "base_slot_description");
-    public static final Component VIBRANIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION_TEXT = templateText("vibranium_upgrade", "additions_slot_description");
-    public static final Component ADAMANTIUM_UPGRADE_APPLIES_TO_TEXT = templateText("adamantium_upgrade", "applies_to", ChatFormatting.BLUE);
-    public static final Component ADAMANTIUM_UPGRADE_INGREDIENTS_TEXT = templateText("adamantium_upgrade", "ingredients", ChatFormatting.BLUE);
-    public static final Component ADAMANTIUM_UPGRADE_BASE_SLOT_DESCRIPTION_TEXT = templateText("adamantium_upgrade", "base_slot_description");
-    public static final Component ADAMANTIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION_TEXT = templateText("adamantium_upgrade", "additions_slot_description");
-    public static final Identifier EMPTY_ARMOR_SLOT_HELMET_TEXTURE = Identifier.withDefaultNamespace("container/slot/helmet");
-    public static final Identifier EMPTY_ARMOR_SLOT_CHESTPLATE_TEXTURE = Identifier.withDefaultNamespace("container/slot/chestplate");
-    public static final Identifier EMPTY_ARMOR_SLOT_LEGGINGS_TEXTURE = Identifier.withDefaultNamespace("container/slot/leggings");
-    public static final Identifier EMPTY_ARMOR_SLOT_BOOTS_TEXTURE = Identifier.withDefaultNamespace("container/slot/boots");
-    public static final Identifier EMPTY_SLOT_HOE_TEXTURE = Identifier.withDefaultNamespace("container/slot/hoe");
-    public static final Identifier EMPTY_SLOT_AXE_TEXTURE = Identifier.withDefaultNamespace("container/slot/axe");
-    public static final Identifier EMPTY_SLOT_SWORD_TEXTURE = Identifier.withDefaultNamespace("container/slot/sword");
-    public static final Identifier EMPTY_SLOT_SHOVEL_TEXTURE = Identifier.withDefaultNamespace("container/slot/shovel");
-    public static final Identifier EMPTY_SLOT_PICKAXE_TEXTURE = Identifier.withDefaultNamespace("container/slot/pickaxe");
-    public static final Identifier EMPTY_SLOT_INGOT_TEXTURE = Identifier.withDefaultNamespace("container/slot/ingot");
+    public static final Component VIBRANIUM_UPGRADE_APPLIES_TO = templateText("vibranium_upgrade", "applies_to", ChatFormatting.BLUE);
+    public static final Component VIBRANIUM_UPGRADE_INGREDIENTS = templateText("vibranium_upgrade", "ingredients", ChatFormatting.BLUE);
+    public static final Component VIBRANIUM_UPGRADE_BASE_SLOT_DESCRIPTION = templateText("vibranium_upgrade", "base_slot_description");
+    public static final Component VIBRANIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION = templateText("vibranium_upgrade", "additions_slot_description");
+    public static final Component ADAMANTIUM_UPGRADE_APPLIES_TO = templateText("adamantium_upgrade", "applies_to", ChatFormatting.BLUE);
+    public static final Component ADAMANTIUM_UPGRADE_INGREDIENTS = templateText("adamantium_upgrade", "ingredients", ChatFormatting.BLUE);
+    public static final Component ADAMANTIUM_UPGRADE_BASE_SLOT_DESCRIPTION = templateText("adamantium_upgrade", "base_slot_description");
+    public static final Component ADAMANTIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION = templateText("adamantium_upgrade", "additions_slot_description");
+    public static final Identifier EMPTY_SLOT_HELMET = Identifier.withDefaultNamespace("container/slot/helmet");
+    public static final Identifier EMPTY_SLOT_CHESTPLATE = Identifier.withDefaultNamespace("container/slot/chestplate");
+    public static final Identifier EMPTY_SLOT_LEGGINGS = Identifier.withDefaultNamespace("container/slot/leggings");
+    public static final Identifier EMPTY_SLOT_BOOTS = Identifier.withDefaultNamespace("container/slot/boots");
+    public static final Identifier EMPTY_SLOT_HOE = Identifier.withDefaultNamespace("container/slot/hoe");
+    public static final Identifier EMPTY_SLOT_AXE = Identifier.withDefaultNamespace("container/slot/axe");
+    public static final Identifier EMPTY_SLOT_SWORD = Identifier.withDefaultNamespace("container/slot/sword");
+    public static final Identifier EMPTY_SLOT_SHOVEL = Identifier.withDefaultNamespace("container/slot/shovel");
+    public static final Identifier EMPTY_SLOT_SPEAR = Identifier.withDefaultNamespace("container/slot/spear");
+    public static final Identifier EMPTY_SLOT_PICKAXE = Identifier.withDefaultNamespace("container/slot/pickaxe");
+    public static final Identifier EMPTY_SLOT_NAUTILUS_ARMOR = Identifier.withDefaultNamespace("container/slot/nautilus_armor");
+    public static final Identifier EMPTY_SLOT_INGOT = Identifier.withDefaultNamespace("container/slot/ingot");
 
     // materials
     public static final Item VIBRANIUM = register("vibranium", new Item.Properties().stacksTo(64));
@@ -87,8 +89,8 @@ public class ModItems {
     public static final Item ONESHOTIUM_SWORD = register("oneshotium_sword", (new Item.Properties()).sword(AdabraniumToolMaterials.ONESHOTIUM, 0, 0.0F));
 
     // templates
-    public static final Item VIBRANIUM_UPGRADE_SMITHING_TEMPLATE = registerSmithingTemplate("vibranium_upgrade_smithing_template", VIBRANIUM_UPGRADE_APPLIES_TO_TEXT, VIBRANIUM_UPGRADE_INGREDIENTS_TEXT, VIBRANIUM_UPGRADE_BASE_SLOT_DESCRIPTION_TEXT, VIBRANIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION_TEXT);
-    public static final Item ADAMANTIUM_UPGRADE_SMITHING_TEMPLATE = registerSmithingTemplate("adamantium_upgrade_smithing_template", ADAMANTIUM_UPGRADE_APPLIES_TO_TEXT, ADAMANTIUM_UPGRADE_INGREDIENTS_TEXT, ADAMANTIUM_UPGRADE_BASE_SLOT_DESCRIPTION_TEXT, ADAMANTIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION_TEXT);
+    public static final Item VIBRANIUM_UPGRADE_SMITHING_TEMPLATE = registerSmithingTemplate("vibranium_upgrade_smithing_template", VIBRANIUM_UPGRADE_APPLIES_TO, VIBRANIUM_UPGRADE_INGREDIENTS, VIBRANIUM_UPGRADE_BASE_SLOT_DESCRIPTION, VIBRANIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION);
+    public static final Item ADAMANTIUM_UPGRADE_SMITHING_TEMPLATE = registerSmithingTemplate("adamantium_upgrade_smithing_template", ADAMANTIUM_UPGRADE_APPLIES_TO, ADAMANTIUM_UPGRADE_INGREDIENTS, ADAMANTIUM_UPGRADE_BASE_SLOT_DESCRIPTION, ADAMANTIUM_UPGRADE_ADDITIONS_SLOT_DESCRIPTION);
 
     // potions
     public static final Holder<Potion> TOUGHNESS = register("toughness", new Potion("toughness", new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0)));
@@ -103,38 +105,42 @@ public class ModItems {
                     new MobEffectInstance(MobEffects.SPEED, 3000, 1),
                     new MobEffectInstance(MobEffects.STRENGTH, 1200, 1)))).build()).usingConvertsTo(Items.BOWL));
 
-    public static Item register(String id, Function<Item.Properties, Item> factory, Item.Properties settings) {
+    public static Item register(String id, Function<Item.Properties, Item> factory, Item.Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Adabranium.id(id));
-        Item item = factory.apply(settings.setId(key));
+        Item item = factory.apply(properties.setId(key));
         return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
-    public static Item register(String id, Item.Properties settings) {
-        return register(id, Item::new, settings);
+    public static Item register(String id, Item.Properties properties) {
+        return register(id, Item::new, properties);
     }
 
     public static Holder<Potion> register(String id, Potion potion) {
         return Registry.registerForHolder(BuiltInRegistries.POTION, Adabranium.id(id), potion);
     }
 
-    public static Component templateText(String templateName, String suffix, ChatFormatting formatting) {
-        return Component.translatable(Util.makeDescriptionId("item", Adabranium.id("smithing_template." + templateName + "." + suffix))).withStyle(formatting);
+    public static Component templateText(String name, String suffix, ChatFormatting formatting) {
+        return Component.translatable(Util.makeDescriptionId("item", Adabranium.id("smithing_template." + name + "." + suffix))).withStyle(formatting);
     }
 
-    public static Component templateText(String templateName, String suffix) {
-        return Component.translatable(Util.makeDescriptionId("item", Adabranium.id("smithing_template." + templateName + "." + suffix)));
+    public static Component templateText(String name, String suffix) {
+        return Component.translatable(Util.makeDescriptionId("item", Adabranium.id("smithing_template." + name + "." + suffix)));
     }
 
-    public static List<Identifier> getNetheriteUpgradeEmptyBaseSlotTextures() {
-        return List.of(EMPTY_ARMOR_SLOT_HELMET_TEXTURE, EMPTY_SLOT_SWORD_TEXTURE, EMPTY_ARMOR_SLOT_CHESTPLATE_TEXTURE, EMPTY_SLOT_PICKAXE_TEXTURE, EMPTY_ARMOR_SLOT_LEGGINGS_TEXTURE, EMPTY_SLOT_AXE_TEXTURE, EMPTY_ARMOR_SLOT_BOOTS_TEXTURE, EMPTY_SLOT_HOE_TEXTURE, EMPTY_SLOT_SHOVEL_TEXTURE);
+    public static List<Identifier> createNetheriteUpgradeIconList() {
+        return List.of(EMPTY_SLOT_HELMET, EMPTY_SLOT_SWORD, EMPTY_SLOT_CHESTPLATE, EMPTY_SLOT_PICKAXE, EMPTY_SLOT_LEGGINGS, EMPTY_SLOT_AXE, EMPTY_SLOT_BOOTS, EMPTY_SLOT_HOE, EMPTY_SLOT_SHOVEL, EMPTY_SLOT_NAUTILUS_ARMOR, EMPTY_SLOT_SPEAR);
     }
 
-    public static List<Identifier> getNetheriteUpgradeEmptyAdditionsSlotTextures() {
-        return List.of(EMPTY_SLOT_INGOT_TEXTURE);
+    public static List<Identifier> createNetheriteUpgradeMaterialList() {
+        return List.of(EMPTY_SLOT_INGOT);
     }
 
     public static Item registerSmithingTemplate(String id, Component appliesToText, Component ingredientsText, Component baseSlotDescriptionText, Component additionsSlotDescriptionText) {
-        return register(id, settings -> new SmithingTemplateItem(appliesToText, ingredientsText, baseSlotDescriptionText, additionsSlotDescriptionText, getNetheriteUpgradeEmptyBaseSlotTextures(), getNetheriteUpgradeEmptyAdditionsSlotTextures(), settings), new Item.Properties().rarity(Rarity.UNCOMMON)
+        return register(id, settings -> new SmithingTemplateItem(appliesToText, ingredientsText, baseSlotDescriptionText, additionsSlotDescriptionText, createNetheriteUpgradeIconList(), createNetheriteUpgradeMaterialList(), settings), new Item.Properties().rarity(Rarity.UNCOMMON)
         );
+    }
+
+    public static void init() {
+
     }
 }

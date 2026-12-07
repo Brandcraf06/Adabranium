@@ -15,7 +15,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,22 +27,22 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class HeartShapedPlantBlock extends VegetationBlock {
-    public static final MapCodec<SweetBerryBushBlock> CODEC = simpleCodec(SweetBerryBushBlock::new);
+    public static final MapCodec<HeartShapedPlantBlock> CODEC = simpleCodec(HeartShapedPlantBlock::new);
     public static final int MAX_AGE = 2;
     public static final IntegerProperty AGE;
     public static final VoxelShape SMALL_SHAPE;
     public static final VoxelShape LARGE_SHAPE;
 
-    public MapCodec<SweetBerryBushBlock> codec() {
+    public MapCodec<HeartShapedPlantBlock> codec() {
         return CODEC;
     }
 
-    public HeartShapedPlantBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+    public HeartShapedPlantBlock(BlockBehaviour.Properties properties) {
+        super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 
-    protected ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(ModBlocks.HEART_SHAPED_PLANT);
     }
 
@@ -69,34 +68,24 @@ public class HeartShapedPlantBlock extends VegetationBlock {
 
     }
 
-    public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        int i = state.getValue(AGE);
-        boolean bl = i == 2;
-        if (i > 1) {
-            int j = 1 + world.random.nextInt(2);
-            popResource(world, pos, new ItemStack(ModItems.HEART_SHAPED_HERB, 1));
-            world.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + world.random.nextFloat() * 0.4F);
-            BlockState blockState = state.setValue(AGE, 1);
-            world.setBlock(pos, blockState, 2);
-            world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockState));
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (state.getValue(AGE) > 1) {
+            if (level instanceof ServerLevel serverLevel) {
+                popResource(serverLevel, pos, new ItemStack(ModItems.HEART_SHAPED_HERB, 1));
+                serverLevel.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + serverLevel.getRandom().nextFloat() * 0.4F);
+                BlockState newState = state.setValue(AGE, 0);
+                serverLevel.setBlock(pos, newState, 2);
+                serverLevel.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
+            }
+
             return InteractionResult.SUCCESS;
         } else {
-            return super.useWithoutItem(state, world, pos, player, hit);
+            return super.useWithoutItem(state, level, pos, player, hitResult);
         }
     }
 
     public void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE);
-    }
-
-
-    public boolean canGrow(Level world, RandomSource random, BlockPos pos, BlockState state) {
-        return true;
-    }
-
-    public void grow(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
-        int i = Math.min(3, (Integer)state.getValue(AGE) + 1);
-        world.setBlock(pos, (BlockState)state.setValue(AGE, i), 2);
     }
 
     static {

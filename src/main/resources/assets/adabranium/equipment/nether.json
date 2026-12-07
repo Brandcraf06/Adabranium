@@ -5,6 +5,11 @@
         "texture": "adabranium:nether"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "adabranium:nether"
+      }
+    ],
     "humanoid_leggings": [
       {
         "texture": "adabranium:nether"

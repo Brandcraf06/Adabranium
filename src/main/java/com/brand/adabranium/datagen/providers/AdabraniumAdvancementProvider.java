@@ -2,7 +2,7 @@ package com.brand.adabranium.datagen.providers;
 
 import com.brand.adabranium.Adabranium;
 import com.brand.adabranium.registry.content.ModItems;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.criterion.ConsumeItemTrigger;
@@ -19,7 +19,7 @@ import java.util.function.Consumer;
 public class AdabraniumAdvancementProvider extends FabricAdvancementProvider {
     public final HolderLookup.Provider registryLookup;
 
-    public AdabraniumAdvancementProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    public AdabraniumAdvancementProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(output, registryLookup);
         this.registryLookup = registryLookup.join();
     }

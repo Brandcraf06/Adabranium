@@ -3,29 +3,17 @@ package com.brand.adabranium.datagen.providers;
 import com.brand.adabranium.registry.content.ModItems;
 import com.brand.adabranium.registry.stuff.full.FullStuffs;
 import com.brand.adabranium.registry.tag.AdabraniumItemTags;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 
 import java.util.concurrent.CompletableFuture;
 
-public class AdabraniumItemTagProvider extends FabricTagProvider.ItemTagProvider {
-    public AdabraniumItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, BlockTagProvider blockTagProvider) {
+public class AdabraniumItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
+    public AdabraniumItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, BlockTagsProvider blockTagProvider) {
         super(output, registriesFuture, blockTagProvider);
-    }
-
-    private void copy(Identifier id) {
-        TagKey<Block> blockTag = TagKey.create(Registries.BLOCK, id);
-        TagKey<Item> itemTag = TagKey.create(Registries.ITEM, id);
-
-        this.copy(blockTag, itemTag);
     }
 
     @Override

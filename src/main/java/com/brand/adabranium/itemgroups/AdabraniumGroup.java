@@ -4,8 +4,8 @@ import com.brand.adabranium.Adabranium;
 import com.brand.adabranium.registry.content.ModBlocks;
 import com.brand.adabranium.registry.content.ModItems;
 import com.brand.adabranium.registry.stuff.full.FullStuffs;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -19,13 +19,13 @@ public class AdabraniumGroup {
     public static final ResourceKey<CreativeModeTab> ADABRANIUM_GROUP = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Adabranium.id("adabranium_group"));
 
     public static void init() {
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ADABRANIUM_GROUP, FabricItemGroup.builder()
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ADABRANIUM_GROUP, FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.adabranium.adabranium_group"))
                 .icon(() -> new ItemStack(ModItems.VIBRANIUM_INGOT))
                 .build()
         );
 
-        ItemGroupEvents.modifyEntriesEvent(ADABRANIUM_GROUP).register((entries) -> {
+        CreativeModeTabEvents.modifyOutputEvent(ADABRANIUM_GROUP).register((entries) -> {
             entries.accept(ModBlocks.VIBRANIUM_ORE);
             entries.accept(ModBlocks.DEEPSLATE_VIBRANIUM_ORE);
             entries.accept(ModBlocks.ADAMANTIUM_ORE);

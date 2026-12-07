@@ -1,7 +1,7 @@
 package com.brand.adabranium.registry.stuff.potions;
 
 import com.brand.adabranium.registry.content.ModItems;
-import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+import net.fabricmc.fabric.api.registry.FabricPotionBrewingBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -17,7 +17,7 @@ public class PotionsRecipes {
     }
 
     public static void register(Holder<Potion> input, Item ingredient, Holder<Potion> output) {
-        FabricBrewingRecipeRegistryBuilder.BUILD.register(builder -> {
+        FabricPotionBrewingBuilder.BUILD.register(builder -> {
             builder.addMix(input, ingredient, output);
         });
     }

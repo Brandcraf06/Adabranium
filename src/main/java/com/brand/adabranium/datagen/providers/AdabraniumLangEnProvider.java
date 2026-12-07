@@ -4,7 +4,7 @@ import com.brand.adabranium.itemgroups.AdabraniumGroup;
 import com.brand.adabranium.registry.content.ModBlocks;
 import com.brand.adabranium.registry.content.ModItems;
 import com.brand.adabranium.registry.stuff.full.FullStuffs;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 
@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 public class AdabraniumLangEnProvider extends FabricLanguageProvider {
-    public AdabraniumLangEnProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    public AdabraniumLangEnProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(output, registryLookup);
     }
 
